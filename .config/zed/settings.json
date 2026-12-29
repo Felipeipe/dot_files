@@ -1,7 +1,10 @@
 {
+    "edit_predictions": {
+        "provider": "zed"
+    },
     "ssh_connections": [
         {
-            "host": "bender-raspi.local",
+            "host": "bender-LOQ.local",
             "username": "bender",
             "args": [
                 "-X"
@@ -12,8 +15,31 @@
                         "/home/bender/uchile_robotics"
                     ]
                 }
-            ],
-            "nickname": "bender_w_X11"
+            ]
+        },
+        {
+            "host": "bender-raspi.local",
+            "username": "bender",
+            "args": [],
+            "projects": [
+                {
+                    "paths": [
+                        "/home/bender/uchile_robotics"
+                    ]
+                }
+            ]
+        },
+        {
+            "host": "bender-LOQ.local",
+            "username": "tesistas",
+            "args": [],
+            "projects": [
+                {
+                    "paths": [
+                        "/home/tesistas/alt_grasp_gen"
+                    ]
+                }
+            ]
         }
     ],
     "telemetry": {
@@ -22,8 +48,15 @@
         "anthropic_retention": false
     },
     "agent_servers": {
+        "opencode": {
+            "default_config_options": {
+                "model": "ollama/bonsai-2:9b"
+            },
+            "type": "registry"
+        },
         "claude-acp": {
             "default_config_options": {
+                "fast": false,
                 "mode": "default",
                 "effort": "high",
                 "model": "opus"

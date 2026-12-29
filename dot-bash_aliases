@@ -10,31 +10,12 @@ alias clip='xclip -sel clip'
 alias zsource='source ~/.zshrc'
 
 function update() {
-    UPDATE_DRIVERS=false
-
-    while getopts "d" opt; do
-        case ${opt} in
-            d )
-                UPDATE_DRIVERS=true
-                ;;
-            \? )
-                echo "Usage: update [-d]"
-                return 1
-                ;;
-        esac
-    done
-
     sudo apt update -y &&\
-    sudo apt upgrade -y
-
-    if [ "$UPDATE_DRIVERS" ]; then
-	echo "Nvidia drivers will be updated"
-        sudo ubuntu-drivers install
-    fi
-
-    sudo apt autoremove -y &&\
+    sudo apt upgrade -y &&\
+    sudo ubuntu-drivers install &&\
     omz update &&\
     sudo snap refresh &&\
+    sudo apt autoremove -y &&\
     echo "System updated correctly!" || \
     echo "Error in the installation"
 }

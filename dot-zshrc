@@ -123,3 +123,6 @@ source ~/.bash_aliases
 
 # zoxide must be initialized last
 eval "$(zoxide init --cmd cd zsh)"
+
+# opencode
+export PATH=/home/felipeipe/.opencode/bin:$PATH
